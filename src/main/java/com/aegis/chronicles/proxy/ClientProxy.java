@@ -34,6 +34,7 @@ public class ClientProxy extends CommonProxy {
 
     private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.THROWN_SHIELD.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.THROWN_STORMBREAKER.get(), ThrownItemRenderer::new);
     }
 
     private void onClientTick(TickEvent.ClientTickEvent event) {
