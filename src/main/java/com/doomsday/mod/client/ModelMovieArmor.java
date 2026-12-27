@@ -78,8 +78,12 @@ public class ModelMovieArmor extends HumanoidModel<LivingEntity> {
 
     private static void chest(HeroSet set, PartDefinition root) {
         PartDefinition body = root.getChild("body");
-        box(body, "plate", -3.0F, 1.0F, -3.6F, 6, 3, 1, PartPose.ZERO);
-        box(body, "rib", -2.0F, 5.0F, -3.4F, 4, 2, 1, PartPose.ZERO);
+        // joia central em relevo, com area propria na textura (56,16)
+        if (set != HeroSet.IRON_MAN) {
+            body.addOrReplaceChild("gem",
+                    CubeListBuilder.create().texOffs(56, 16).addBox(-1.0F, 2.0F, -3.6F, 2, 2, 1),
+                    PartPose.ZERO);
+        }
 
         // ombreiras anguladas
         box(root.getChild("right_arm"), "pauldron", -5.0F, -4.0F, -3.0F, 6, 2, 6,
