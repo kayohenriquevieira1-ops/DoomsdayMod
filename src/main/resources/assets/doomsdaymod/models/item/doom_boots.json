@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "doomsdaymod:item/doom_boots"
+    "layer0": "aegischronicles:item/doom_boots"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "doomsdaymod:item/thor_helmet"
+    "layer0": "aegischronicles:item/thor_helmet"
   }
 }

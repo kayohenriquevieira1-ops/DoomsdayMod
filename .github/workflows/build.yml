@@ -22,7 +22,7 @@ jobs:
 
       - run: python3 -m pip install pillow
 
-      - run: python3 generate_textures.py
+      - run: python3 crop_icons.py
 
       - run: gradle build --no-daemon --stacktrace
 

@@ -1,6 +1,5 @@
 package com.doomsday.mod.item;
 
-import com.doomsday.mod.DoomsdayMod;
 import com.doomsday.mod.client.ArmorClientExtensions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -40,11 +39,11 @@ public class ItemDoomsdayArmor extends ArmorItem {
         switch (heroSet) {
             case DOOM: name = "doom"; break;
             case IRON_MAN: name = "ironman"; break;
-            case CAPTAIN: name = "cap"; break;
+            case CAPTAIN: name = "captain"; break;
             default: name = "thor"; break;
         }
-        int layer = slot == EquipmentSlot.LEGS ? 2 : 1;
-        return DoomsdayMod.MODID + ":textures/models/armor/" + name + "_layer_" + layer + ".png";
+        // Mesma skin 64x64 para todas as pecas, inclusive a calca
+        return "aegischronicles:textures/models/armor/" + name + "_suit.png";
     }
 
     /** Retorna o conjunto completo vestido pelo jogador, ou null. */
