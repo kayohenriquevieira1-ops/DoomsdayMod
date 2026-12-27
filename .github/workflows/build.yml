@@ -5,29 +5,41 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
 
-      - run: python3 -m pip install pillow
+      - name: Install Pillow and generate item icons
+        run: |
+          python3 -m pip install --disable-pip-version-check pillow
+          python3 crop_icons.py
 
-      - run: python3 crop_icons.py
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version 8.8 --distribution-type bin
 
-      - run: gradle build --no-daemon --stacktrace
+      - name: Build mod
+        run: ./gradlew build --no-daemon --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: doomsdaymod
+          name: aegischronicles-1.20.1
           path: build/libs/*.jar
           if-no-files-found: error

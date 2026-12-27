@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "aegischronicles:item/iron_man_helmet"
-  }
-}
