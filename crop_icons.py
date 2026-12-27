@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Gera os quatro ícones 16x16 de cada skin 64x64 (base + segunda camada)."""
+"""Gera ícones 16x16 e fecha transparências das texturas de armadura."""
+from collections import deque
 from pathlib import Path
 from PIL import Image
 
@@ -15,13 +16,39 @@ SUITS = {
     "thor": "thor",
 }
 
-# (base_x, base_y, overlay_x, overlay_y, width, height) — faces frontais do atlas.
 HEAD = (8, 8, 40, 8, 8, 8)
 BODY = (20, 20, 20, 36, 8, 12)
 RIGHT_ARM = (44, 20, 44, 36, 4, 12)
 LEFT_ARM = (36, 52, 52, 52, 4, 12)
 RIGHT_LEG = (4, 20, 4, 36, 4, 12)
 LEFT_LEG = (20, 52, 4, 52, 4, 12)
+
+
+def make_armor_opaque(image: Image.Image) -> Image.Image:
+    """Fecha pixels transparentes com a cor opaca mais próxima, evitando a skin por baixo."""
+    image = image.convert("RGBA")
+    pixels = image.load()
+    width, height = image.size
+    queue = deque()
+
+    for y in range(height):
+        for x in range(width):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha:
+                pixels[x, y] = (red, green, blue, 255)
+                queue.append((x, y))
+
+    if not queue:
+        raise ValueError("Textura de armadura totalmente transparente")
+
+    while queue:
+        x, y = queue.popleft()
+        color = pixels[x, y][:3]
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < width and 0 <= ny < height and pixels[nx, ny][3] == 0:
+                pixels[nx, ny] = (*color, 255)
+                queue.append((nx, ny))
+    return image
 
 
 def front(skin: Image.Image, region: tuple[int, int, int, int, int, int]) -> Image.Image:
@@ -73,6 +100,9 @@ def main() -> None:
         if skin.size != (64, 64):
             raise SystemExit(f"ERRO: {source.name} tem {skin.size}; esperado 64x64")
 
+        skin = make_armor_opaque(skin)
+        skin.save(source, format="PNG")
+
         icons = {
             "helmet": to_icon(front(skin, HEAD), 2),
             "chestplate": to_icon(join(skin, (RIGHT_ARM, BODY, LEFT_ARM)), 1),
@@ -86,7 +116,7 @@ def main() -> None:
             if image.size != (16, 16):
                 raise SystemExit(f"ERRO: ícone {destination.name} não ficou 16x16")
 
-        print(f"OK: 4 ícones 16x16 gerados para {suit}")
+        print(f"OK: textura opaca e 4 ícones gerados para {suit}")
 
 
 if __name__ == "__main__":

@@ -16,8 +16,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
+/** Escudo com trajectória balística curta e retorno guiado ao proprietário. */
 public class ThrownShield extends ThrowableItemProjectile {
     private boolean returning;
+    private int hits;
 
     public ThrownShield(EntityType<? extends ThrownShield> type, Level level) {
         super(type, level);
@@ -34,7 +36,7 @@ public class ThrownShield extends ThrowableItemProjectile {
 
     @Override
     protected float getGravity() {
-        return 0.0F;
+        return returning ? 0.0F : 0.025F;
     }
 
     @Override
@@ -46,16 +48,17 @@ public class ThrownShield extends ThrowableItemProjectile {
                 discard();
                 return;
             }
-            if (tickCount > 15) {
+            if (tickCount > 18 || hits >= 2) {
                 returning = true;
             }
             if (returning) {
                 Vec3 toOwner = owner.getEyePosition().subtract(position());
-                if (toOwner.length() < 1.8D) {
+                if (toOwner.length() < 1.6D) {
                     giveBack((Player) owner);
                     return;
                 }
-                setDeltaMovement(toOwner.normalize().scale(1.4D));
+                Vec3 desired = toOwner.normalize().scale(1.65D);
+                setDeltaMovement(getDeltaMovement().scale(0.35D).add(desired.scale(0.65D)));
                 hurtMarked = true;
             }
         }
@@ -80,8 +83,14 @@ public class ThrownShield extends ThrowableItemProjectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         if (!level().isClientSide) {
-            result.getEntity().hurt(damageSources().thrown(this, getOwner()), 9.0F);
-            returning = true;
+            result.getEntity().hurt(damageSources().thrown(this, getOwner()), 7.0F);
+            hits++;
+            returning = hits >= 2;
+            if (!returning) {
+                Vec3 reflected = getDeltaMovement().normalize().scale(-0.85D);
+                setDeltaMovement(reflected.x, Math.max(0.12D, reflected.y), reflected.z);
+                hasImpulse = true;
+            }
         }
     }
 

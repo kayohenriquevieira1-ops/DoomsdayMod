@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.level.Level;
 
-/** Clique direito segurado: bloqueia. Agachado + clique direito: arremessa. Nao quebra. */
+/** Clique direito bloqueia; agachado + clique direito arremessa o escudo. */
 public class ItemVibraniumShield extends ShieldItem {
     public ItemVibraniumShield() {
         super(new Item.Properties().stacksTo(1).fireResistant());
@@ -26,10 +26,10 @@ public class ItemVibraniumShield extends ShieldItem {
         if (!level.isClientSide) {
             ThrownShield shield = new ThrownShield(level, player);
             shield.setItem(stack.copy());
-            shield.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 0.0F);
+            shield.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.85F, 0.25F);
             level.addFreshEntity(shield);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.05F);
             stack.shrink(1);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
