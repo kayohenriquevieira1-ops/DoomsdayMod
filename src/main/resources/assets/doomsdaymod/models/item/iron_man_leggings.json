@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "doomsdaymod:item/iron_man_leggings"
+  }
+}

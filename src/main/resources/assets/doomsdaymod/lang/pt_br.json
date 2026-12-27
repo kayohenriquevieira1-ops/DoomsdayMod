@@ -1,3 +1,24 @@
 {
-  "itemGroup.doomsdaymod": "Vingadores: Doomsday"
+  "itemGroup.doomsdaymod": "Vingadores: Doomsday",
+  "key.doomsdaymod.ability": "Habilidade do conjunto",
+  "key.categories.doomsdaymod": "Vingadores: Doomsday",
+  "entity.doomsdaymod.thrown_shield": "Escudo arremessado",
+  "item.doomsdaymod.stormbreaker": "Rompe-Tormentas",
+  "item.doomsdaymod.vibranium_shield": "Escudo de Vibranium",
+  "item.doomsdaymod.doom_helmet": "Capacete do Doutor Destino",
+  "item.doomsdaymod.doom_chestplate": "Peitoral do Doutor Destino",
+  "item.doomsdaymod.doom_leggings": "Calça do Doutor Destino",
+  "item.doomsdaymod.doom_boots": "Botas do Doutor Destino",
+  "item.doomsdaymod.iron_man_helmet": "Capacete do Homem de Ferro",
+  "item.doomsdaymod.iron_man_chestplate": "Peitoral do Homem de Ferro",
+  "item.doomsdaymod.iron_man_leggings": "Calça do Homem de Ferro",
+  "item.doomsdaymod.iron_man_boots": "Botas do Homem de Ferro",
+  "item.doomsdaymod.captain_helmet": "Capacete do Capitão América",
+  "item.doomsdaymod.captain_chestplate": "Peitoral do Capitão América",
+  "item.doomsdaymod.captain_leggings": "Calça do Capitão América",
+  "item.doomsdaymod.captain_boots": "Botas do Capitão América",
+  "item.doomsdaymod.thor_helmet": "Capacete do Thor",
+  "item.doomsdaymod.thor_chestplate": "Peitoral do Thor",
+  "item.doomsdaymod.thor_leggings": "Calça do Thor",
+  "item.doomsdaymod.thor_boots": "Botas do Thor"
 }

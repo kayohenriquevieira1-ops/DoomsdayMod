@@ -2,11 +2,12 @@ package com.doomsday.mod;
 
 import com.doomsday.mod.proxy.ClientProxy;
 import com.doomsday.mod.proxy.CommonProxy;
+import com.doomsday.mod.registry.ModEntities;
+import com.doomsday.mod.registry.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
@@ -24,14 +25,16 @@ public class DoomsdayMod {
     public static final RegistryObject<CreativeModeTab> DOOMSDAY_TAB =
             CREATIVE_TABS.register("doomsday", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MODID))
-                    .icon(() -> new ItemStack(Items.NETHER_STAR))
-                    // Item provisorio: troque pelos itens do mod
-                    .displayItems((parameters, output) -> output.accept(Items.NETHER_STAR))
+                    .icon(() -> new ItemStack(ModItems.VIBRANIUM_SHIELD.get()))
+                    .displayItems((parameters, output) ->
+                            ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get())))
                     .build());
 
     public DoomsdayMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         CREATIVE_TABS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
 
         CommonProxy proxy = DistExecutor.unsafeRunForDist(
                 () -> ClientProxy::new,
