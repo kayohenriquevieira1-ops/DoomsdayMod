@@ -3,19 +3,19 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="doomsdaymod"
-version="1.0.0"
-displayName="DoomsdayMod"
+modId="aegischronicles"
+version="1.0.1"
+displayName="Aegis Chronicles"
 description='''Vingadores: Doomsday'''
 
-[[dependencies.doomsdaymod]]
+[[dependencies.aegischronicles]]
 modId="forge"
 mandatory=true
 versionRange="[47.3.10,)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.doomsdaymod]]
+[[dependencies.aegischronicles]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1,1.21)"
