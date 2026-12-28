@@ -37,5 +37,9 @@
   "item.aegischronicles.ant_man_relic": "Dispositivo do Homem-Formiga",
   "item.aegischronicles.green_goblin_relic": "Bombas do Duende Verde",
   "item.aegischronicles.deadpool_relic": "Insígnia do Deadpool",
-  "item.aegischronicles.vision_relic": "Joia da Mente do Visão"
+  "item.aegischronicles.vision_relic": "Joia da Mente do Visão",
+  "itemGroup.aegischronicles.heroes": "Heróis e Aliados",
+  "itemGroup.aegischronicles.villains": "Vilões",
+  "itemGroup.aegischronicles.armor": "Armaduras",
+  "itemGroup.aegischronicles.equipment": "Armas e Equipamentos"
 }
