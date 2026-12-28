@@ -24,7 +24,9 @@ import org.joml.Vector3f;
 public class AbilityRelic extends Item {
     public enum Power {
         HULK_SMASH(50), SPIDER_WEB(35), BLACK_PANTHER(30), DOCTOR_STRANGE(25),
-        SCARLET_WITCH(30), WOLVERINE(40), THANOS(60), LOKI(45);
+        SCARLET_WITCH(30), WOLVERINE(40), THANOS(60), LOKI(45), ULTRON(35),
+        VENOM(40), MAGNETO(35), STORM(55), CAPTAIN_MARVEL(45), ANT_MAN(35),
+        GREEN_GOBLIN(45), DEADPOOL(50), VISION(40);
 
         private final int cooldown;
         Power(int cooldown) { this.cooldown = cooldown; }
@@ -128,6 +130,80 @@ public class AbilityRelic extends Item {
                 player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(0.1F, 0.8F, 0.35F), 1.4F),
                         player.getX(), player.getY() + 1.0D, player.getZ(), 32, 0.5D, 0.8D, 0.5D, 0.025D);
                 player.playSound(SoundEvents.ENDERMAN_TELEPORT, 0.8F, 1.3F);
+            }
+            case ULTRON -> Beam.fire(player,
+                    new DustParticleOptions(new Vector3f(0.25F, 0.95F, 0.45F), 1.5F),
+                    SoundEvents.BEACON_ACTIVATE, 9.0F);
+            case VENOM -> {
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 220, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 180, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1));
+                player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(0.03F, 0.03F, 0.05F), 1.8F),
+                        player.getX(), player.getY() + 1.0D, player.getZ(), 38, 0.6D, 0.8D, 0.6D, 0.02D);
+            }
+            case MAGNETO -> {
+                HitResult hit = Beam.trace(player, 28.0D);
+                if (!(hit instanceof EntityHitResult entityHit)
+                        || !(entityHit.getEntity() instanceof LivingEntity target)) return false;
+                var force = target.position().subtract(player.position()).normalize().scale(1.8D);
+                target.push(force.x, 0.8D, force.z);
+                target.hurtMarked = true;
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
+                player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(0.75F, 0.12F, 0.85F), 1.6F),
+                        target.getX(), target.getY() + 1.0D, target.getZ(), 30, 0.4D, 0.6D, 0.4D, 0.03D);
+                player.playSound(SoundEvents.BEACON_POWER_SELECT, 1.0F, 1.4F);
+            }
+            case STORM -> {
+                HitResult hit = Beam.trace(player, 36.0D);
+                if (hit.getType() == HitResult.Type.MISS) return false;
+                var bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(player.serverLevel());
+                if (bolt == null) return false;
+                bolt.moveTo(hit.getLocation());
+                bolt.setCause(player);
+                player.serverLevel().addFreshEntity(bolt);
+                player.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.0F, 1.0F);
+            }
+            case CAPTAIN_MARVEL -> {
+                player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 45, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 180, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 1));
+                player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(1.0F, 0.7F, 0.08F), 1.8F),
+                        player.getX(), player.getY() + 1.0D, player.getZ(), 48, 0.6D, 0.8D, 0.6D, 0.025D);
+            }
+            case ANT_MAN -> {
+                player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 100, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 160, 1));
+                player.playSound(SoundEvents.ENDERMAN_TELEPORT, 0.8F, 1.7F);
+                player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(0.85F, 0.2F, 0.12F), 1.1F),
+                        player.getX(), player.getY() + 0.5D, player.getZ(), 22, 0.25D, 0.4D, 0.25D, 0.02D);
+            }
+            case GREEN_GOBLIN -> {
+                var level = player.serverLevel();
+                for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
+                        player.getBoundingBox().inflate(5.0D),
+                        entity -> entity != player && entity.isAlive())) {
+                    target.hurt(player.damageSources().playerAttack(player), 7.0F);
+                    var push = target.position().subtract(player.position()).normalize().scale(1.5D);
+                    target.push(push.x, 0.65D, push.z);
+                    target.hurtMarked = true;
+                }
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME,
+                        player.getX(), player.getY() + 0.5D, player.getZ(), 55, 2.2D, 0.8D, 2.2D, 0.03D);
+                player.playSound(SoundEvents.GENERIC_EXPLODE, 1.0F, 1.2F);
+            }
+            case DEADPOOL -> {
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 260, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 180, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 0));
+                player.playSound(SoundEvents.PLAYER_LEVELUP, 0.65F, 1.2F);
+            }
+            case VISION -> {
+                player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 120, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 180, 0));
+                player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(0.85F, 0.15F, 0.18F), 1.5F),
+                        player.getX(), player.getY() + 1.0D, player.getZ(), 32, 0.45D, 0.7D, 0.45D, 0.025D);
             }
         }
         return true;
