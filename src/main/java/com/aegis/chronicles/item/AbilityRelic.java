@@ -79,7 +79,7 @@ public class AbilityRelic extends Item {
                 if (!(hit instanceof EntityHitResult entityHit)) return false;
                 if (!(entityHit.getEntity() instanceof LivingEntity target)) return false;
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 4));
-                target.addEffect(new MobEffectInstance(MobEffects.JUMP, 100, 128));
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1));
                 player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,
                         target.getX(), target.getY() + target.getBbHeight() * 0.5D, target.getZ(),
                         35, 0.5D, 0.6D, 0.5D, 0.02D);
