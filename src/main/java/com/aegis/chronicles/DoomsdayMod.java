@@ -56,7 +56,7 @@ public class DoomsdayMod {
     public static final RegistryObject<CreativeModeTab> ARMOR_TAB =
             CREATIVE_TABS.register("armor", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MODID + ".armor"))
-                    .icon(() -> new ItemStack(ModItems.IRON_MAN_RELIC.get()))
+                    .icon(() -> new ItemStack(ModItems.VIBRANIUM_SHIELD.get()))
                     .displayItems((parameters, output) ->
                             ModItems.ITEMS.getEntries().stream()
                                     .filter(entry -> entry.getId().getPath().endsWith("_helmet")
