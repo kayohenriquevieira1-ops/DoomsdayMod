@@ -37,5 +37,9 @@
   "item.aegischronicles.ant_man_relic": "Ant-Man Device",
   "item.aegischronicles.green_goblin_relic": "Green Goblin Bombs",
   "item.aegischronicles.deadpool_relic": "Deadpool Insignia",
-  "item.aegischronicles.vision_relic": "Vision Mind Stone"
+  "item.aegischronicles.vision_relic": "Vision Mind Stone",
+  "itemGroup.aegischronicles.heroes": "Heroes & Allies",
+  "itemGroup.aegischronicles.villains": "Villains",
+  "itemGroup.aegischronicles.armor": "Armour Sets",
+  "itemGroup.aegischronicles.equipment": "Weapons & Equipment"
 }
