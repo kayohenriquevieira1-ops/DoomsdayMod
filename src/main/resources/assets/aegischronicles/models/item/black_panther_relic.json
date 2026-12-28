@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/black_dye"
+    "layer0": "aegischronicles:item/relics/black_panther_relic"
   }
 }
