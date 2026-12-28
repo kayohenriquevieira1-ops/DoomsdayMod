@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.aegis.chronicles'
-version = '1.0.1'
+version = '1.0.2'
 
 base {
     archivesName = 'aegischronicles-1.20.1'
@@ -16,26 +16,17 @@ java {
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
-
     runs {
         configureEach {
             workingDirectory project.file('run')
-            mods {
-                aegischronicles {
-                    source sourceSets.main
-                }
-            }
+            mods { aegischronicles { source sourceSets.main } }
         }
         client {}
-        server {
-            args '--nogui'
-        }
+        server { args '--nogui' }
     }
 }
 
-repositories {
-    mavenCentral()
-}
+repositories { mavenCentral() }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
@@ -45,6 +36,91 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-tasks.named('jar', Jar).configure {
-    finalizedBy 'reobfJar'
+def generatedHeroResources = layout.buildDirectory.dir('generated/heroResources')
+
+sourceSets.main.resources.srcDir(generatedHeroResources)
+
+tasks.register('generateHeroIcons') {
+    outputs.dir(generatedHeroResources)
+    doLast {
+        def root = generatedHeroResources.get().asFile
+        def textureDir = new File(root, 'assets/aegischronicles/textures/item/relics')
+        textureDir.mkdirs()
+        def designs = [
+            hulk_relic:         [0x35B64A, 0x173D24, 0xA6E66A, 'fist'],
+            spider_man_relic:   [0xD52B35, 0x183D78, 0xE9E9E9, 'spider'],
+            black_panther_relic:[0x24202F, 0x8B63C7, 0xD8C9F0, 'claw'],
+            doctor_strange_relic:[0xB85B24, 0xE8A63B, 0xF6DCA0, 'eye'],
+            scarlet_witch_relic:[0x9C1737, 0x4B142F, 0xF27A9D, 'chaos'],
+            wolverine_relic:    [0xD5A62E, 0x244A86, 0xF0E7C8, 'claw'],
+            thanos_relic:       [0x7549A8, 0xD4AD4C, 0xE9D58A, 'stone'],
+            loki_relic:         [0x286B48, 0xB69A48, 0xD6D5C8, 'horn'],
+            ultron_relic:       [0xAEB9C1, 0x3B505D, 0xE34A4A, 'robot'],
+            venom_relic:        [0x191A20, 0xE7E7E7, 0x6A8EEC, 'fang'],
+            magneto_relic:      [0x713A8E, 0xB8A2C8, 0xE5D9EC, 'helmet'],
+            storm_relic:        [0xD9DCE4, 0x252B3D, 0x72C9F2, 'bolt'],
+            captain_marvel_relic:[0xB52A32, 0xD7B84D, 0xF7E8A5, 'star'],
+            ant_man_relic:      [0xB52D2E, 0x2B354B, 0xD7C6A2, 'ant'],
+            green_goblin_relic: [0x4A8C42, 0x7B4CA0, 0xD8D8B5, 'bomb'],
+            deadpool_relic:     [0xB52A2E, 0x24242A, 0xE6D7C8, 'swords'],
+            vision_relic:       [0xB83B43, 0x3D8A73, 0xE6C85C, 'gem']
+        ]
+        designs.each { name, spec ->
+            int primary = spec[0], secondary = spec[1], highlight = spec[2]
+            String motif = spec[3]
+            def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = image.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            def paint = { int x, int y, int w, int h, int rgb ->
+                g.setColor(new java.awt.Color(rgb))
+                g.fillRect(x, y, w, h)
+            }
+            // Pixel-art medallion: dark outline, coloured body, rim highlights.
+            paint(7,3,18,2,0x171923); paint(4,6,24,20,0x171923)
+            paint(6,4,20,2,highlight); paint(5,8,22,16,primary)
+            paint(7,24,18,3,secondary); paint(9,27,14,2,0x171923)
+            paint(8,8,16,2,highlight); paint(7,10,2,11,secondary)
+            paint(23,10,2,11,secondary)
+            switch(motif) {
+                case 'fist':
+                    paint(11,11,10,8,highlight); paint(9,14,4,6,secondary); paint(13,19,7,3,secondary); break
+                case 'spider':
+                    paint(14,9,4,13,highlight); paint(10,13,12,4,highlight); paint(8,10,4,3,secondary); paint(20,10,4,3,secondary); paint(8,19,4,3,secondary); paint(20,19,4,3,secondary); break
+                case 'claw':
+                    paint(9,10,3,13,highlight); paint(14,9,3,15,highlight); paint(19,10,3,13,highlight); break
+                case 'eye':
+                    paint(9,13,14,7,highlight); paint(12,15,8,3,secondary); break
+                case 'chaos':
+                    paint(14,8,4,5,highlight); paint(10,13,12,4,highlight); paint(14,17,4,7,highlight); paint(8,10,3,3,secondary); paint(21,19,3,3,secondary); break
+                case 'stone':
+                    paint(12,9,8,3,highlight); paint(9,12,14,10,secondary); paint(12,15,8,5,highlight); break
+                case 'horn':
+                    paint(8,8,4,8,highlight); paint(20,8,4,8,highlight); paint(11,13,10,8,secondary); paint(14,17,4,4,highlight); break
+                case 'robot':
+                    paint(10,9,12,14,secondary); paint(12,11,3,3,highlight); paint(17,11,3,3,highlight); paint(13,18,6,2,0xD84B4B); break
+                case 'fang':
+                    paint(10,10,12,11,highlight); paint(12,15,3,6,0x191A20); paint(17,15,3,6,0x191A20); break
+                case 'helmet':
+                    paint(10,10,12,12,highlight); paint(12,14,8,3,secondary); paint(14,8,4,3,secondary); break
+                case 'bolt':
+                    paint(16,8,5,8,highlight); paint(11,14,7,4,highlight); paint(11,18,5,7,highlight); break
+                case 'star':
+                    paint(14,8,4,5,highlight); paint(10,13,12,4,highlight); paint(14,17,4,7,highlight); break
+                case 'ant':
+                    paint(13,9,6,5,highlight); paint(11,14,10,5,secondary); paint(8,12,4,2,highlight); paint(20,12,4,2,highlight); paint(10,20,3,4,highlight); paint(19,20,3,4,highlight); break
+                case 'bomb':
+                    paint(11,12,10,10,highlight); paint(14,8,4,4,secondary); paint(18,7,4,2,highlight); break
+                case 'swords':
+                    paint(10,9,3,15,highlight); paint(19,9,3,15,highlight); paint(8,11,7,3,secondary); paint(17,11,7,3,secondary); break
+                case 'gem':
+                    paint(12,9,8,3,highlight); paint(9,12,14,9,secondary); paint(12,21,8,3,highlight); paint(14,13,4,6,highlight); break
+            }
+            g.dispose()
+            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, name + '.png'))
+        }
+    }
 }
+
+tasks.named('processResources').configure { dependsOn tasks.named('generateHeroIcons') }
+
+tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
