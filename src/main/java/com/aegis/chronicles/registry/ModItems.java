@@ -39,6 +39,24 @@ public final class ModItems {
             ITEMS.register("thanos_relic", () -> new AbilityRelic(AbilityRelic.Power.THANOS));
     public static final RegistryObject<Item> LOKI_RELIC =
             ITEMS.register("loki_relic", () -> new AbilityRelic(AbilityRelic.Power.LOKI));
+    public static final RegistryObject<Item> ULTRON_RELIC =
+            ITEMS.register("ultron_relic", () -> new AbilityRelic(AbilityRelic.Power.ULTRON));
+    public static final RegistryObject<Item> VENOM_RELIC =
+            ITEMS.register("venom_relic", () -> new AbilityRelic(AbilityRelic.Power.VENOM));
+    public static final RegistryObject<Item> MAGNETO_RELIC =
+            ITEMS.register("magneto_relic", () -> new AbilityRelic(AbilityRelic.Power.MAGNETO));
+    public static final RegistryObject<Item> STORM_RELIC =
+            ITEMS.register("storm_relic", () -> new AbilityRelic(AbilityRelic.Power.STORM));
+    public static final RegistryObject<Item> CAPTAIN_MARVEL_RELIC =
+            ITEMS.register("captain_marvel_relic", () -> new AbilityRelic(AbilityRelic.Power.CAPTAIN_MARVEL));
+    public static final RegistryObject<Item> ANT_MAN_RELIC =
+            ITEMS.register("ant_man_relic", () -> new AbilityRelic(AbilityRelic.Power.ANT_MAN));
+    public static final RegistryObject<Item> GREEN_GOBLIN_RELIC =
+            ITEMS.register("green_goblin_relic", () -> new AbilityRelic(AbilityRelic.Power.GREEN_GOBLIN));
+    public static final RegistryObject<Item> DEADPOOL_RELIC =
+            ITEMS.register("deadpool_relic", () -> new AbilityRelic(AbilityRelic.Power.DEADPOOL));
+    public static final RegistryObject<Item> VISION_RELIC =
+            ITEMS.register("vision_relic", () -> new AbilityRelic(AbilityRelic.Power.VISION));
 
     static {
         for (HeroSet set : HeroSet.values()) {
