@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aegischronicles:item/relics/scarlet_witch_relic"
+  }
+}
